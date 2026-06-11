@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${title}">Mascotas</title>
+  <link rel="stylesheet" th:href="@{/assets/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/assets/vendors/bootstrap-icons/bootstrap-icons.css}">
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+</head>
+<body>
+
+<aside th:fragment="sidebar(paginaActiva)" class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+  <div class="sidebar-header">
+    <a class="brand-mark" href="#">
+      <span class="brand-icon"><i class="bi bi-grid-1x2-fill"></i></span>
+      <span class="brand-copy">
+          <span class="brand-title">PET</span>
+          <span class="brand-subtitle">Mascotas</span>
+        </span>
+    </a>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-link" th:classappend="${paginaActiva == 'inicio'} ? 'active'" th:href="@{/inicio}">
+      <span class="nav-icon"><i class="bi bi-speedometer2"></i></span>
+      <span class="nav-text">Inicio</span>
+    </a>
+    <a class="nav-link" th:classappend="${paginaActiva == 'mascotas'} ? 'active'" th:href="@{/mascotas}">
+      <span class="nav-icon"><i class="bi bi-heart-fill"></i></span>
+      <span class="nav-text">Mascotas</span>
+    </a>
+  </nav>
+</aside>
+
+<nav th:fragment="navbar" class="navbar admin-navbar navbar-expand bg-white">
+  <div class="container-fluid px-3 px-lg-4">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navbar-actions ms-auto">
+    </div>
+  </div>
+</nav>
+
+<footer th:fragment="footer" class="admin-footer">
+
+</footer>
+
+</body>
+</html>
